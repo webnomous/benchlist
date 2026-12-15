@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.venv/
+*.gguf
+__pycache__/
+*.py[cod]
+.DS_Store
+.env*

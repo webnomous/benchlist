@@ -1,0 +1,26 @@
+[
+  {
+    "brief": "I build iPhone apps in Xcode on my commute. Battery life matters.",
+    "program": "$work = \"Code\"\n$shape = \"Laptop\"\ntest = Battery()\nroot = Desk(controls, [left, right], sheet, test)"
+  },
+  {
+    "brief": "I write emails and work in spreadsheets at my desk with an external monitor.",
+    "program": "$work = \"Everyday\"\n$shape = \"Either\"\ntest = Ports()\nroot = Desk(controls, [left, right], sheet, test)"
+  },
+  {
+    "brief": "I edit 4K travel films at home. I need room for very large files.",
+    "program": "$work = \"Video\"\n$shape = \"Either\"\ntest = Storage()\nroot = Desk(controls, [left, right], sheet, test)"
+  },
+  {
+    "brief": "I write software at a desk and have two USB peripherals.",
+    "program": "$work = \"Code\"\n$shape = \"Either\"\ntest = Ports()\nroot = Desk(controls, [left, right], sheet, test)"
+  },
+  {
+    "brief": "I edit 4K films at home. Accurate screen color is important.",
+    "program": "$work = \"Video\"\n$shape = \"Either\"\ntest = Screen()\nroot = Desk(controls, [left, right], sheet, test)"
+  },
+  {
+    "brief": "I want to read and write reports on long flights away from a charger.",
+    "program": "$work = \"Everyday\"\n$shape = \"Laptop\"\ntest = Battery()\nroot = Desk(controls, [left, right], sheet, test)"
+  }
+]
