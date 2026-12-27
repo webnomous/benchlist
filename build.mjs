@@ -16,6 +16,20 @@ export async function page() {
     absWorkingDir: base,
     entryPoints: ["src/main.jsx"],
     bundle: true,
+    metafile: true,
+    plugins: [
+      {
+        name: "offline-zod",
+        setup(builder) {
+          // jitless alone still ships the compiler. Omit it from the portable HTML.
+          builder.onResolve({ filter: /^\.\/doc\.js$/ }, ({ importer }) => {
+            if (/[\\/]zod[\\/]v4[\\/]core[\\/]/.test(importer)) {
+              return { path: fileURLToPath(new URL("./src/offline-zod.mjs", import.meta.url)) };
+            }
+          });
+        },
+      },
+    ],
     minify: true,
     write: false,
     platform: "browser",
@@ -25,6 +39,10 @@ export async function page() {
     legalComments: "inline",
     define: { "process.env.NODE_ENV": '"production"' },
   });
+  const inputs = Object.keys(result.metafile.inputs);
+  if (!inputs.includes("src/offline-zod.mjs") || inputs.some(p => p.endsWith("/zod/v4/core/doc.js"))) {
+    throw new Error("Check the Zod compiler path before publishing this build.");
+  }
   let faces = "";
   for (const [family, pkg, name, weight] of fonts) {
     const b = await load("node_modules/" + pkg + "/files/" + name + ".woff2", "base64");

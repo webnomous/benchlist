@@ -1,5 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { Doc } from "../src/offline-zod.mjs";
+import { z } from "zod/v4";
 import { createParser } from "@openuidev/lang-core";
 import { createRendererRuntime } from "@openuidev/lang-core/runtime";
 import { compile, localBrief, makeLibrary, readBrief } from "../src/program.mjs";
@@ -15,6 +17,15 @@ import {
 } from "../src/decide.mjs";
 import { amount, readListing, validPair } from "../src/listings.mjs";
 import examples from "../src/examples.json" with { type: "json" };
+
+test("the offline validator checks ordinary records without compiling code", () => {
+  assert.equal(z.config().jitless, true);
+  const schema = z.object({ name: z.string(), count: z.number() });
+  const row = { name: "Mac mini", count: 2 };
+  assert.deepEqual(schema.parse(row), row);
+  assert.equal(schema.safeParse({ ...row, count: "unknown" }).success, false);
+  assert.throws(() => new Doc(), /code generation is disabled/);
+});
 
 test("prices and fees belong to different fields", () => {
   assert.deepEqual(
